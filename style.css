@@ -1,0 +1,824 @@
+*{
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+
+.hero-bg {
+  background: linear-gradient(to top,rgba(0,0,0,0.8) 65%,rgba(0,0,0,0.4)), url('assests/images/bg.jpg') center/cover no-repeat;
+  min-height: 420px;
+  padding-bottom: 28px;
+  width: 100%;
+  height: 80vh;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 4vw 0 4vw;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logo {
+  width: 130px;
+  min-width: 90px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.lang-select {
+  background: transparent;
+  border: 1px solid #888;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+
+.signin-btn {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.signin-btn:hover,
+.email-form button:hover,
+.email-form-bottom button:hover {
+  background: #b0060f;
+}
+
+
+.hero-content {
+  text-align: center;
+  max-width: 650px;
+  margin: 58px auto 0 auto;
+  padding: 20px;
+  height: calc(100% - 58px);
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: bold;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.hero-content .hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.hero-content p {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  margin: 16px 0;
+  line-height: 1.4;
+}
+
+
+.email-form,
+.email-form-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 520px;
+  margin: 24px auto 0 auto;
+  width: 100%;
+  gap: 16px;
+}
+
+.email-form input,
+.email-form-bottom input {
+  padding: 18px 16px;
+  flex: 1;
+  min-width: 200px;
+  border: none;
+  outline: none;
+  border-radius: 4px 0 0 4px;
+  font-size: 1rem;
+  background: rgba(22, 22, 22, 0.7);
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.email-form input::placeholder,
+.email-form-bottom input::placeholder {
+  color: #8c8c8c;
+}
+
+.email-form button,
+.email-form-bottom button {
+  background: #e50914;
+  color: #fff;
+  padding: 18px 32px;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  
+}
+
+
+.curved-divider {
+  width: 100vw;
+  height: 80px;
+  background: linear-gradient(to bottom, #141532 70%, #000 100%);
+  position: relative;
+  overflow: hidden;
+  opacity: 0.4;
+}
+
+.curved-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0; 
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  border-top: 4px solid #e50914;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 2;
+  transform: scaleY(1.4);
+}
+
+.curved-divider::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center top, #141532 88%, #000 110%);
+  border-bottom-left-radius: 100% 60px;
+  border-bottom-right-radius: 100% 60px;
+  z-index: 1;
+}
+
+
+.trending {
+  background: #090909;
+  padding: 40px 0 32px 0;
+  width: 100%;
+}
+
+.trending h2 {
+  color: #fff;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  margin-left: 4vw;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.trending-row {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 4vw;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #e50914 #333;
+}
+
+.trending-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.trending-row::-webkit-scrollbar-track {
+  background: #333;
+}
+
+.trending-row::-webkit-scrollbar-thumb {
+  background: #e50914;
+  border-radius: 3px;
+}
+
+.trend-card {
+  position: relative;
+  width: 140px;
+  min-width: 140px;
+  height: 200px;
+  border-radius: 8px;
+  background: #222;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.trend-card:hover {
+  transform: scale(1.05);
+}
+
+.trend-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trend-card span {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  font-size: 2.5rem;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+
+.features {
+  background: #000;
+  padding: 50px 0 40px 0;
+}
+
+.features h2 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 600;
+  color: #fff;
+  margin-left: 4vw;
+  margin-bottom: 32px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 0 4vw;
+  width: calc(100% - 8vw);
+}
+
+.feature-box {
+  background: linear-gradient(135deg, #18143A 0%, #111 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.feature-box h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.feature-box p {
+  color: #b3b3b3;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+.faq {
+  background: #000;
+  padding: 50px 0 40px 0;
+}
+
+.faq h2 {
+  color: #fff;
+  margin-left: 4vw;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  width: calc(100% - 8vw);
+}
+
+.faq-item {
+  background: #262626;
+  color: #fff;
+  padding: 24px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.faq-item:hover {
+  background: #333;
+}
+
+.faq-item span {
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+
+.email-form-bottom {
+  margin: 40px auto 0 auto;
+}
+
+.email-form-bottom p {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+
+footer {
+  background: #000;
+  padding: 50px 4vw 30px 4vw;
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-top p,
+.footer-bottom p,
+.footer-bottom small {
+  margin: 12px 0;
+  line-height: 1.4;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin: 30px 0;
+  width: 100%;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 12px 0;
+}
+
+.footer-links a {
+  color: #b3b3b3;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.footer-bottom .lang-select {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 1400px) {
+  .hero-content {
+    max-width: 800px;
+  }
+  
+  .hero-content h1 {
+    font-size: 3.5rem;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1.8rem;
+  }
+  
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .trending-row {
+    padding: 0 8vw;
+  }
+}
+
+
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1.6rem;
+  }
+  
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .trending-row {
+    gap: 25px;
+  }
+  
+  .trend-card {
+    width: 160px;
+    min-width: 160px;
+    height: 220px;
+  }
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header-actions {
+    gap: 12px;
+  }
+  
+  .signin-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .hero-content {
+    max-width: 600px;
+    margin-top: 40px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1.4rem;
+  }
+  
+  .email-form,
+  .email-form-bottom {
+    max-width: 480px;
+  }
+  
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .feature-box {
+    padding: 24px;
+  }
+  
+  .trending-row {
+    gap: 16px;
+    padding: 0 3vw;
+  }
+  
+  .trend-card {
+    width: 120px;
+    min-width: 120px;
+    height: 180px;
+  }
+  
+  .trend-card span {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  header {
+    padding: 16px 4vw 0 4vw;
+  }
+  
+  .logo {
+    width: 100px;
+  }
+  
+  .header-actions {
+    gap: 10px;
+  }
+  
+  .lang-select {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .signin-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .hero-content {
+    margin-top: 30px;
+    padding: 16px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .email-form,
+  .email-form-bottom {
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+    padding: 0 20px;
+  }
+  
+  .email-form input,
+  .email-form-bottom input {
+    border-radius: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .email-form button,
+  .email-form-bottom button {
+    border-radius: 4px;
+    width: 100%;
+    padding: 16px 24px;
+  }
+  
+  .trending h2,
+  .features h2,
+  .faq h2 {
+    font-size: 1.5rem;
+    margin-left: 5vw;
+  }
+  
+  .trending-row {
+    padding: 0 5vw;
+    gap: 12px;
+  }
+  
+  .trend-card {
+    width: 100px;
+    min-width: 100px;
+    height: 150px;
+  }
+  
+  .trend-card span {
+    font-size: 1.8rem;
+    bottom: 4px;
+    left: 8px;
+  }
+  
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0 5vw;
+  }
+  
+  .feature-box {
+    padding: 20px;
+  }
+  
+  .feature-box h3 {
+    font-size: 1.2rem;
+  }
+  
+  .faq-list {
+    width: calc(100% - 10vw);
+  }
+  
+  .faq-item {
+    padding: 18px;
+    font-size: 1rem;
+  }
+  
+  .faq-item span {
+    font-size: 1.5rem;
+  }
+  
+  footer {
+    padding: 30px 5vw 20px 5vw;
+  }
+  
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+
+@media (max-width: 479px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 5vw 0 5vw;
+  }
+  
+  .header-actions {
+    align-self: flex-end;
+    gap: 8px;
+  }
+  
+  .logo {
+    width: 90px;
+  }
+  
+  .lang-select {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  
+  .signin-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .hero-bg {
+    height: 70vh;
+    min-height: 380px;
+  }
+  
+  .hero-content {
+    margin-top: 20px;
+    padding: 12px;
+    max-width: 100%;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+  
+  .email-form,
+  .email-form-bottom {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 5vw;
+  }
+  
+  .email-form input,
+  .email-form-bottom input {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+  }
+  
+  .email-form button,
+  .email-form-bottom button {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+  
+  .trending,
+  .features,
+  .faq {
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+  
+  .trending h2,
+  .features h2,
+  .faq h2 {
+    font-size: 1.3rem;
+    margin-left: 5vw;
+    margin-bottom: 16px;
+  }
+  
+  .trending-row {
+    padding: 0 5vw;
+    gap: 8px;
+  }
+  
+  .trend-card {
+    width: 90px;
+    min-width: 90px;
+    height: 130px;
+  }
+  
+  .trend-card span {
+    font-size: 1.6rem;
+    bottom: 2px;
+    left: 6px;
+  }
+  
+  .feature-grid {
+    margin: 0 5vw;
+    gap: 10px;
+  }
+  
+  .feature-box {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  
+  .feature-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  
+  .feature-box p {
+    font-size: 0.9rem;
+  }
+  
+  .faq-list {
+    width: calc(100% - 10vw);
+  }
+  
+  .faq-item {
+    padding: 16px;
+    font-size: 0.95rem;
+  }
+  
+  .faq-item span {
+    font-size: 1.3rem;
+  }
+  
+  footer {
+    padding: 25px 5vw 15px 5vw;
+    font-size: 0.85rem;
+  }
+  
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .footer-links a {
+    font-size: 0.85rem;
+  }
+  
+  .footer-bottom {
+    gap: 12px;
+  }
+}
+
+
+@media (max-width: 319px) {
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+  
+  .hero-content .hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .trending h2,
+  .features h2,
+  .faq h2 {
+    font-size: 1.2rem;
+  }
+  
+  .trend-card {
+    width: 80px;
+    min-width: 80px;
+    height: 120px;
+  }
+  
+  .trend-card span {
+    font-size: 1.4rem;
+  }
+  
+  .feature-box {
+    padding: 12px;
+  }
+  
+  .faq-item {
+    padding: 12px;
+  }
+}
